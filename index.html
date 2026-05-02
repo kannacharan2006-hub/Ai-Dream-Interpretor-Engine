@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Dream Interpretation Bot</title>
+    <meta name="description" content="Discover the hidden meanings behind your dreams using AI. Enter your dream and get instant psychological insights.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="ph ph-moon-stars"></i>
+            <span>Dream AI</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#help">Help</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section with Background -->
+        <section id="home" class="hero" style="background-image: url('./static/images/dream_bg.png');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content glass-container">
+                <header>
+                    <h1>AI-Powered <span>Dream Interpretation</span> Bot</h1>
+                    <p>Discover the hidden meanings behind your dreams using AI. Enter your dream and get instant psychological insights.</p>
+                </header>
+
+                <div class="input-section">
+                    <textarea id="dream-input" placeholder="I was flying above a dark forest and then I saw a snake..." rows="5"></textarea>
+                    <button id="interpret-btn">
+                        <span class="btn-text">Interpret Dream</span>
+                        <div class="btn-loader hidden">
+                            <i class="ph ph-spinner-gap spin-icon"></i> Analyzing your dream...
+                        </div>
+                    </button>
+                    <div class="progress-bar-container hidden" id="loading-progress">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+
+                <div id="result-section" class="hidden">
+                    <div id="analysis-cards" class="analysis-grid hidden">
+                        <div class="analysis-card mood-card">
+                            <h3><i class="ph ph-mask-happy"></i> Dream Mood Analysis</h3>
+                            <div class="mood-score-bar"><div id="mood-progress" class="mood-progress positive"></div></div>
+                            <p id="mood-description" class="mood-text"></p>
+                        </div>
+                        <div class="analysis-card summary-card">
+                            <h3><i class="ph ph-text-align-left"></i> Summary Interpretation</h3>
+                            <p id="dream-summary" class="summary-text"></p>
+                        </div>
+                    </div>
+                    
+                    <h2 id="result-message"></h2>
+                    <div id="symbols-container">
+                        <!-- Symbols injected dynamically -->
+                    </div>
+                    <button id="try-again-btn" class="secondary-btn">Analyze Another Dream</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="features-section">
+            <h2 class="section-title">About the Project</h2>
+            <p class="section-description">
+                The <strong>AI-Powered Dream Interpretation Bot</strong> is an intelligent web application
+                designed to help users understand the hidden meanings behind their dreams. Using Natural Language
+                Processing (NLP), the system automatically extracts key dream symbols from your text and maps them
+                to a psychology-based dataset of recognized dream archetypes. Whether you're exploring self-analysis,
+                mental wellness, or simply curious about what your dreams mean — this tool gives you instant,
+                readable insights at the click of a button.
+            </p>
+
+            <h3 class="subsection-title">How it Works</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="ph ph-keyboard"></i>
+                    <h3>Step 1: Enter Your Dream</h3>
+                    <p>Type a description of your dream in the input box on the homepage. Be as detailed as you like.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="ph ph-robot"></i>
+                    <h3>Step 2: AI Keyword Extraction</h3>
+                    <p>Our NLP engine (powered by NLTK) tokenizes your text, removes stop words, and identifies meaningful dream symbols.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="ph ph-brain"></i>
+                    <h3>Step 3: Symbol Matching</h3>
+                    <p>Extracted keywords are matched against a curated database of dream symbols and their psychological meanings.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="ph ph-magic-wand"></i>
+                    <h3>Step 4: Instant Results</h3>
+                    <p>You receive clear, formatted interpretations displayed as Symbol → Meaning cards within seconds.</p>
+                </div>
+            </div>
+
+            <h3 class="subsection-title">Technologies Used</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="ph ph-file-html"></i>
+                    <h3>Frontend</h3>
+                    <p>HTML5, CSS3, and Vanilla JavaScript with a responsive, dark-themed glassmorphism UI.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="ph ph-flask"></i>
+                    <h3>Backend</h3>
+                    <p>Python with Flask framework handling API requests and serving the web application.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="ph ph-chat-centered-text"></i>
+                    <h3>NLP Engine</h3>
+                    <p>NLTK (Natural Language Toolkit) for tokenization, stop-word removal, and keyword extraction.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="ph ph-database"></i>
+                    <h3>Database</h3>
+                    <p>JSON-based dream symbol dataset containing common archetypes and their psychological interpretations.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Section -->
+        <section id="help" class="help-section">
+            <h2 class="section-title">Help & FAQs</h2>
+            <div class="faq-grid">
+                <div class="faq-card">
+                    <h3><i class="ph ph-question"></i> How do I use this website?</h3>
+                    <p>Simply scroll to the top, type your dream in the text box, and click the <strong>"Interpret Dream"</strong> button. The AI will analyze your text and display the results instantly.</p>
+                </div>
+                <div class="faq-card">
+                    <h3><i class="ph ph-lightbulb"></i> What kind of dreams can I enter?</h3>
+                    <p>You can enter any dream description. For best results, include details like objects, animals, actions, or feelings you experienced (e.g., "I was flying over water and saw a snake").</p>
+                </div>
+                <div class="faq-card">
+                    <h3><i class="ph ph-list-magnifying-glass"></i> What symbols does it recognize?</h3>
+                    <p>Currently supports symbols like <strong>snake, water, flying, falling, fire, teeth, death, house, dog, cat, spider, money, exam</strong>, and more. The database is continuously being expanded.</p>
+                </div>
+                <div class="faq-card">
+                    <h3><i class="ph ph-shield-check"></i> Is my data safe?</h3>
+                    <p>Yes! Your dream text is processed in real-time and is <strong>not stored</strong> anywhere. Your privacy is fully protected.</p>
+                </div>
+                <div class="faq-card">
+                    <h3><i class="ph ph-currency-circle-dollar"></i> Is it free to use?</h3>
+                    <p>Absolutely! This tool is completely free. No sign-up, no login, and no payment required.</p>
+                </div>
+                <div class="faq-card">
+                    <h3><i class="ph ph-chat-circle-dots"></i> How do I use the chatbot?</h3>
+                    <p>Click the floating chat icon in the bottom-right corner. You can ask the bot questions like <strong>"What is this project?"</strong> or <strong>"How does it work?"</strong> and it will respond instantly.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>AI Dream Interpreter</h3>
+                <p>An AI-powered platform that analyzes your dreams and reveals the hidden meanings of your subconscious mind.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#help">Help & FAQs</a>
+            </div>
+            <div class="footer-col">
+                <h3>Project Info</h3>
+                <p>Built with: Python, Flask, NLTK</p>
+                <p>Frontend: HTML, CSS, JavaScript</p>
+                <p>Type: Academic / AI Project</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AI-Powered Dream Interpretation Bot. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Widget (Bottom-Right) -->
+    <div id="chatbot-widget" class="chatbot-container">
+        <!-- Chat Toggle Button -->
+        <button id="chatbot-toggle" class="chatbot-toggle-btn">
+            <i class="ph ph-chat-circle-dots"></i>
+            <span class="tooltip">Need help?</span>
+        </button>
+
+        <!-- Chat Window -->
+        <div id="chat-window" class="chat-window hidden">
+            <div class="chat-header">
+                <div>
+                    <i class="ph ph-robot"></i> DreamBot Assistant
+                </div>
+                <button id="chat-close" class="chat-close-btn"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="chat-body" id="chat-messages">
+                    <div class="chat-msg bot-msg">
+                    👋 Hi! I'm DreamBot, your dream assistant. Ask me about the project, how dream interpretation works, or how to get started!
+                </div>
+            </div>
+            <div class="chat-footer">
+                <input type="text" id="chat-input" placeholder="Type a message..." autocomplete="off">
+                <button id="chat-send"><i class="ph ph-paper-plane-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application Scripts -->
+    <script src="./app.js"></script>
+</body>
+</html>
